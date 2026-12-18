@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 11 Chemistry – Interactive Lessons</title>
+<style>
+:root{--bg:#0b1230;--bg2:#141c4a;--card:#ffffff14;--bd:#ffffff26;--tx:#f3f6ff;--mu:#aeb8e6;--sh:0 12px 40px #0006}
+:root[data-theme=light]{--bg:#eef3ff;--bg2:#ffffff;--card:#ffffffcc;--bd:#1b2a7a22;--tx:#16204d;--mu:#4b5790;--sh:0 12px 30px #2a3a8a22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 700px at 10% -10%,var(--bg2),var(--bg));color:var(--tx);min-height:100vh;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:1.2rem 1.4rem 4rem}
+.bar{display:flex;justify-content:flex-end;gap:.6rem}
+.bar button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:.5rem 1rem;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.bar button:hover{transform:translateY(-2px)}
+header{text-align:center;padding:2rem 0 1rem}
+.atom{width:120px;height:120px;margin:0 auto .6rem;position:relative}
+.atom i{position:absolute;inset:0;border:3px solid;border-radius:50%;animation:sp 6s linear infinite}
+.atom i:nth-child(1){border-color:#ff5c8a transparent #ffb84d transparent;transform:rotateX(70deg)}
+.atom i:nth-child(2){border-color:#35d0ff transparent #7cff6b transparent;transform:rotateX(70deg) rotateZ(60deg);animation-duration:8s}
+.atom i:nth-child(3){border-color:#b388ff transparent #ffe14d transparent;transform:rotateX(70deg) rotateZ(120deg);animation-duration:10s}
+.atom b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ff7a3d);box-shadow:0 0 25px #ff7a3d}
+@keyframes sp{to{rotate:360deg}}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:.2rem 0;background:linear-gradient(90deg,#ff5c8a,#ffb84d,#7cff6b,#35d0ff,#b388ff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:fl 8s linear infinite}
+@keyframes fl{to{background-position:200% 0}}
+.sub{color:var(--mu);font-size:1.15rem;margin:.2rem 0}
+.by{display:inline-block;margin-top:.6rem;padding:.35rem 1rem;border-radius:99px;background:linear-gradient(90deg,#35d0ff55,#b388ff55);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center;margin:1.6rem 0}
+#q{flex:1 1 280px;max-width:460px;padding:.8rem 1.2rem;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.05rem;outline:none}
+#q:focus{box-shadow:0 0 0 3px #35d0ff88}
+.prog{flex:0 1 300px;font-size:.9rem;color:var(--mu)}
+.prog div{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:.25rem}
+.prog div span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7cff6b,#35d0ff);transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem;margin-top:1rem}
+.card{--c1:#ff5c8a;--c2:#ffb84d;position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:1.3rem;box-shadow:var(--sh);backdrop-filter:blur(10px);overflow:hidden;transition:transform .25s,box-shadow .25s;animation:in .6s both}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 20px 50px color-mix(in srgb,var(--c1) 45%,transparent)}
+@keyframes in{from{opacity:0;transform:translateY(30px)}}
+.num{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px color-mix(in srgb,var(--c1) 50%,transparent);margin-bottom:.8rem}
+.num small{font-size:.8rem;display:block;line-height:1}
+.ch{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:800}
+.card h2{margin:.2rem 0 .5rem;font-size:1.3rem;line-height:1.25}
+.card p{color:var(--mu);margin:0 0 1rem;font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.tags em{font-style:normal;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--c1) 22%,transparent)}
+.go{align-self:flex-start;padding:.55rem 1.2rem;border-radius:99px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.done{position:absolute;top:14px;right:14px;font-size:1.5rem;display:none}
+.card.seen .done{display:block}
+.card.hide{display:none}
+.l-fr{display:none}:root[data-lang=fr] .l-fr{display:inline}:root[data-lang=fr] .l-en{display:none}
+.empty{display:none;text-align:center;color:var(--mu);padding:2rem}
+footer{text-align:center;color:var(--mu);margin-top:3rem;font-size:.9rem}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="bar"><button id="lang">FR</button><button id="th">☀ / ☾</button></div>
+<header>
+<div class="atom"><i></i><i></i><i></i><b></b></div>
+<h1><span class="l-en">Grade 11 Chemistry</span><span class="l-fr">Chimie – Première</span></h1>
+<p class="sub"><span class="l-en">Interactive lessons with 3D molecules, simulations and animations</span><span class="l-fr">Leçons interactives avec molécules 3D, simulations et animations</span></p>
+<div class="by">Prepared by Mohammad Farhat</div>
+</header>
+<div class="tools">
+<input id="q" type="search" placeholder="Search a chapter or topic…" autocomplete="off">
+<div class="prog"><span id="pt"></span><div><span id="pb"></span></div></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty"><span class="l-en">No lesson matches your search.</span><span class="l-fr">Aucune leçon ne correspond à votre recherche.</span></p>
+<footer><span class="l-en">Each lesson has: English/French switch · dark/light mode · calculator · show/hide answers · table of contents</span><span class="l-fr">Chaque leçon : bascule anglais/français · mode sombre/clair · calculatrice · afficher/masquer les réponses · table des matières</span></footer>
+</div>
+<script>
+const L=[
+["1","","Redox Couples and Reactions","Couples et réactions redox","Oxidation, reduction, oxidizing and reducing agents, redox couples.","Oxydation, réduction, oxydants et réducteurs, couples redox.","Grade_11_Chemistry_Chapter_1_En-Fr_Redox_Couples_and_Reactions.html","#ff5c8a","#ffb84d",["Redox","Couples"]],
+["2","","Redox Potential and Galvanic Cells","Potentiel redox et piles galvaniques","Standard potentials, galvanic cells, cell notation and emf.","Potentiels standard, piles galvaniques, notation et f.é.m.","Grade_11_Chemistry_Chapter_2_En-Fr_Redox_Potential_and_Galvanic_Cells.html","#ffb84d","#7cff6b",["Cells","Potential"]],
+["3","1","Balancing Redox Reactions","Équilibrer les réactions redox","Half-equations and balancing redox reactions step by step.","Demi-équations et équilibrage pas à pas des réactions redox.","Grade_11_Chemistry_Chapter_3_Part_1_En-Fr_Balancing_Redox_Reactions.html","#7cff6b","#35d0ff",["Balancing","Part 1"]],
+["3","2","Oxidation Numbers and Balancing Redox Reactions","Nombres d’oxydation et équilibrage redox","Oxidation numbers and balancing with the oxidation-number method.","Nombres d’oxydation et équilibrage par la méthode des n.o.","Grade_11_Chemistry_Chapter_3_Part_2_En-Fr_Oxidation_Numbers_and_Balancing_Redox_Reactions.html","#35d0ff","#b388ff",["Oxidation numbers","Part 2"]],
+["4","","Volumetric Titration of Redox Reactions","Dosage volumétrique des réactions redox","Redox titrations, equivalence point, concentration calculations.","Dosages redox, point d’équivalence, calculs de concentration.","Grade_11_Chemistry_Chapter_4_En-Fr_Volumetric_Titration_of_Redox_Reactions.html","#b388ff","#ff5c8a",["Titration","Lab"]],
+["5","","Elemental Analysis of Organic Compounds","Analyse élémentaire des composés organiques","Find C, H, N, O percentages, empirical and molecular formulas.","Pourcentages C, H, N, O, formules brute et moléculaire.","Grade_11_Chemistry_Chapter_5_En-Fr_Elemental_Analysis_of_Organic_Compounds.html","#ff7a3d","#ffe14d",["Organic","Formulas"]],
+["6","","Hydrocarbons: The Alkanes","Hydrocarbures : les alcanes","Structure, nomenclature, isomers and reactions of alkanes.","Structure, nomenclature, isomères et réactions des alcanes.","Grade_11_Chemistry_Chapter_6_En-Fr_Hydrocarbons_The_Alkanes.html","#2ee6a6","#35d0ff",["3D molecules","Alkanes"]],
+["7","","Hydrocarbons: The Alkenes","Hydrocarbures : les alcènes","The C=C double bond, cis/trans isomers, addition reactions, polymers.","La double liaison C=C, isomérie cis/trans, additions, polymères.","Grade_11_Chemistry_Chapter_7_En-Fr_Hydrocarbons_The_Alkenes.html","#ff5c8a","#b388ff",["3D molecules","Alkenes"]]];
+const g=document.getElementById('grid'),R=document.documentElement;
+let seen={};try{seen=JSON.parse(localStorage.getItem('g11seen')||'{}')}catch(e){}
+L.forEach((c,i)=>{const a=document.createElement('a');a.className='card';a.href=c[6];a.style.cssText=`--c1:${c[7]};--c2:${c[8]};animation-delay:${i*80}ms`;a.dataset.s=(c[2]+' '+c[3]+' '+c[4]+' '+c[5]+' '+c[9].join(' ')+' chapter '+c[0]+' part '+c[1]).toLowerCase();a.dataset.k=c[6];
+a.innerHTML=`<span class="done">✅</span><div class="num">${c[0]}${c[1]?`<small>P${c[1]}</small>`:''}</div><div class="ch"><span class="l-en">Chapter ${c[0]}${c[1]?' · Part '+c[1]:''}</span><span class="l-fr">Chapitre ${c[0]}${c[1]?' · Partie '+c[1]:''}</span></div><h2><span class="l-en">${c[2]}</span><span class="l-fr">${c[3]}</span></h2><p><span class="l-en">${c[4]}</span><span class="l-fr">${c[5]}</span></p><div class="tags">${c[9].map(t=>`<em>${t}</em>`).join('')}</div><span class="go"><span class="l-en">Start ▶</span><span class="l-fr">Commencer ▶</span></span>`;
+a.onclick=()=>{seen[c[6]]=1;try{localStorage.setItem('g11seen',JSON.stringify(seen))}catch(e){}};g.appendChild(a)});
+function prog(){let n=0;g.querySelectorAll('.card').forEach(a=>{const s=!!seen[a.dataset.k];a.classList.toggle('seen',s);n+=s});
+const fr=R.dataset.lang=='fr';document.getElementById('pt').textContent=(fr?'Votre progression : ':'Your progress: ')+n+' / '+L.length;document.getElementById('pb').style.width=n/L.length*100+'%'}
+prog();
+const q=document.getElementById('q');q.oninput=()=>{const v=q.value.toLowerCase().trim();let k=0;g.querySelectorAll('.card').forEach(a=>{const m=!v||a.dataset.s.includes(v);a.classList.toggle('hide',!m);k+=m});document.getElementById('empty').style.display=k?'none':'block'};
+function setLang(l){R.dataset.lang=l;R.lang=l;document.getElementById('lang').textContent=l=='fr'?'EN':'FR';q.placeholder=l=='fr'?'Rechercher un chapitre ou un sujet…':'Search a chapter or topic…';prog();try{localStorage.setItem('g11lang',l)}catch(e){}}
+document.getElementById('lang').onclick=()=>setLang(R.dataset.lang=='fr'?'en':'fr');
+document.getElementById('th').onclick=()=>{const t=R.dataset.theme=='light'?'dark':'light';R.dataset.theme=t;try{localStorage.setItem('g11th',t)}catch(e){}};
+let sl='en',st='dark';try{sl=localStorage.getItem('g11lang')||'en';st=localStorage.getItem('g11th')||'dark'}catch(e){}
+R.dataset.theme=st;setLang(sl);
+/* floating molecules */
+const cv=document.getElementById('bg'),x=cv.getContext('2d');let W,H;const cols=['#ff5c8a','#ffb84d','#7cff6b','#35d0ff','#b388ff'];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const M=Array.from({length:22},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:6+Math.random()*10,c:cols[Math.random()*5|0]}));
+let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function f(){x.clearRect(0,0,W,H);x.globalAlpha=R.dataset.theme=='light'?.35:.55;
+M.forEach(a=>{const dx=a.x-mx,dy=a.y-my,d=Math.hypot(dx,dy);if(d<140){a.vx+=dx/d*.05;a.vy+=dy/d*.05}a.vx*=.995;a.vy*=.995;a.x+=a.vx;a.y+=a.vy;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20});
+for(let i=0;i<M.length;i++)for(let j=i+1;j<M.length;j++){const a=M[i],b=M[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<160){x.strokeStyle='#8fa2ff';x.lineWidth=3;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+M.forEach(a=>{const gr=x.createRadialGradient(a.x-a.r/3,a.y-a.r/3,1,a.x,a.y,a.r);gr.addColorStop(0,'#fff');gr.addColorStop(1,a.c);x.fillStyle=gr;x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill()});
+requestAnimationFrame(f)})();
+</script></body></html>
